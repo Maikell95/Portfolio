@@ -56,6 +56,7 @@ const Navbar = () => {
       <div className="container navbar-inner">
         <a href="#top" className="logo">
           Maikel Ferrer
+          <span className="logo-cursor" aria-hidden="true">_</span>
         </a>
 
         <div className={`nav-links ${menuOpen ? "open" : ""}`}>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { gravedad } from "./ascii/gravedad";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { FiMessageSquare } from "react-icons/fi";
 import { useLanguage } from "../context/LanguageContext";
@@ -49,17 +50,20 @@ const VISIBLES = 4;
 const CADA = 4200; // ms entre un aviso y el siguiente
 const hace = (n, es) => (n === 0 ? (es ? "ahora" : "now") : es ? `hace ${n * 3} min` : `${n * 3} min ago`);
 
-// Columna de avisos: al cargar entran uno a uno y luego sigue llegando uno nuevo arriba.
+// Columna de avisos: los cuatro están desde el principio (así se forman todos con el resto de la
+// portada, letra a letra) y, cuando la portada ya terminó de formarse, sigue llegando uno nuevo arriba.
 // Es el único movimiento que ocurre sin que nadie toque nada; con movimiento reducido queda quieta.
+const ARRANQUE = 9000; // ms: no mover las tarjetas mientras sus letras aún se están posando
 const Avisos = ({ es, local, titulo }) => {
   const quieto = useReducedMotion();
-  const [total, setTotal] = useState(quieto ? VISIBLES : 1);
+  const [total, setTotal] = useState(VISIBLES);
 
   useEffect(() => {
     if (quieto) return;
-    const id = setInterval(() => setTotal((n) => n + 1), total < VISIBLES ? 650 : CADA);
-    return () => clearInterval(id);
-  }, [quieto, total]);
+    let id = 0;
+    const reloj = setTimeout(() => { id = setInterval(() => setTotal((n) => n + 1), CADA); }, ARRANQUE);
+    return () => { clearTimeout(reloj); clearInterval(id); };
+  }, [quieto]);
 
   // Los más recientes primero; la clave cuenta las vueltas para que cada llegada sea un aviso nuevo.
   const vistos = Array.from({ length: Math.min(total, VISIBLES) }, (_, k) => total - 1 - k);
@@ -77,12 +81,28 @@ const Avisos = ({ es, local, titulo }) => {
               <motion.li
                 key={n}
                 layout={!quieto}
-                className={`aviso aviso-${a.tono}`}
+                className={`aviso aviso-${a.tono}${n >= VISIBLES ? " g-fuera" : ""}`}
+                // los que llegan después de la carga también se escriben letra a letra (efecto ASCII)
+                {...(n >= VISIBLES && !quieto ? { "data-g": "caja", "data-g-manual": "" } : {})}
+
                 initial={quieto ? false : { opacity: 0, y: -14, scale: 0.98 }}
                 animate={{ opacity: edad === VISIBLES - 1 ? 0.45 : 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, transition: { duration: 0.25 } }}
                 transition={{ duration: 0.45, ease: [0.2, 0.7, 0.2, 1] }}
               >
+                {n >= VISIBLES && !quieto && (
+                  // AnimatePresence (popLayout) clona la tarjeta con su propia ref: el disparador va
+                  // en un elemento oculto de dentro, que no toca
+                  <span
+                    hidden
+                    ref={(sp) => {
+                      const el = sp?.closest(".aviso");
+                      if (!el || el.dataset.lanzado) return;
+                      el.dataset.lanzado = "1";
+                      requestAnimationFrame(() => gravedad.entra(el, { rapida: true }));
+                    }}
+                  />
+                )}
                 <div className="aviso-cabecera">
                   <span>{local(a.origen)}</span>
                   <time>{hace(edad, es)}</time>
@@ -102,16 +122,19 @@ const Hero = () => {
   const { t, language } = useLanguage();
   const local = (v) => v[language];
 
+  // Cada bloque lleva data-g: sale del agujero negro del fondo y vuelve a él al dejar la pantalla.
   return (
     <header id="top" className="hero">
       <div className="container hero-grid">
         <div className="hero-text">
-          <p className="hero-status">
+          <p className="hero-status" data-g>
             <span className="status-dot" /> {t.hero.status}
           </p>
-          <h1>{t.hero.title}</h1>
-          <p className="hero-intro">{t.hero.intro}</p>
-          <div className="hero-actions">
+          <h1 data-g>{t.hero.title}</h1>
+          <p className="hero-intro" data-g>
+            {t.hero.intro}
+          </p>
+          <div className="hero-actions" data-g>
             <a href="#work" className="btn btn-primary">
               {t.hero.ctaWork}
             </a>
@@ -120,6 +143,8 @@ const Hero = () => {
             </a>
           </div>
         </div>
+      </div>
+      <div className="container" data-g>
         <Avisos es={language === "es"} local={local} titulo={t.work.feed} />
       </div>
     </header>

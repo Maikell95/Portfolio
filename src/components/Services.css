@@ -1,16 +1,39 @@
+.services-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: stretch;
+}
+
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
 }
 
 .service {
-  padding: 1.75rem;
+  position: relative;
+  padding: 1.6rem 1.75rem 1.75rem;
+  cursor: default;
+  transition: background-color 0.3s ease;
 }
 
-.service + .service {
+.service:nth-child(even) {
   border-left: 1px solid var(--border);
+}
+
+.service:nth-child(n + 3) {
+  border-top: 1px solid var(--border);
+}
+
+.service-num {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 0.7rem;
+  transition: color 0.3s ease;
 }
 
 .service h3 {
@@ -24,37 +47,7 @@
   font-size: 0.95rem;
 }
 
-@media (max-width: 820px) {
-  .services-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .service + .service {
-    border-left: none;
-    border-top: 1px solid var(--border);
-  }
-}
-
-@media (min-width: 821px) and (max-width: 1100px) {
-  .services-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .service:nth-child(3) {
-    border-left: none;
-  }
-
-  .service:nth-child(n + 3) {
-    border-top: 1px solid var(--border);
-  }
-}
-
-/* Línea verde → morado que se dibuja arriba al pasar el ratón */
-.service {
-  position: relative;
-  transition: background-color 0.3s ease;
-}
-
+/* Línea dorada → morada que se dibuja arriba en el servicio que muestra la escena */
 .service::before {
   content: "";
   position: absolute;
@@ -68,16 +61,75 @@
   transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.service:hover {
+.service.activa {
   background-color: color-mix(in srgb, var(--bg-raised) 70%, transparent);
 }
 
-.service:hover::before {
+.service.activa::before {
   transform: scaleX(1);
 }
 
+.service.activa .service-num {
+  color: var(--accent);
+}
+
+/* ---------- Escena ASCII: una forma por servicio ---------- */
+.services-escena {
+  position: relative;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+}
+
+.services-escena .ascii-canvas {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  height: 100%;
+}
+
+.services-pie {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding-top: 0.4rem;
+}
+
+.services-pie span {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .services-layout {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .services-escena {
+    order: -1;
+    min-height: 0;
+    height: 250px;
+  }
+}
+
+@media (max-width: 560px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service:nth-child(even) {
+    border-left: none;
+  }
+
+  .service + .service {
+    border-top: 1px solid var(--border);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .service::before {
+  .service,
+  .service::before,
+  .service-num {
     transition: none;
   }
 }

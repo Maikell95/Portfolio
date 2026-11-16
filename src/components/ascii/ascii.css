@@ -1,0 +1,254 @@
+/* ---------- Detalles ASCII comunes a todo el sitio ---------- */
+
+.ascii-canvas {
+  display: block;
+}
+
+/* Cabecera de sección: "01 trabajo ────────────── .,:;-=+*xco0O#%&@" en lugar de un borde. */
+body .section {
+  border-top: none;
+}
+
+body .section-head .section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.6rem;
+  white-space: nowrap;
+  color: var(--text-muted);
+  line-height: 1;
+}
+
+body .section-num {
+  color: var(--accent);
+}
+
+.ascii-rule {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--border);
+  letter-spacing: -0.02em;
+  user-select: none;
+}
+
+/* La rampa de luminancia con la que se dibuja todo: de vacío a lleno, de morado a oro. */
+.ascii-rampa {
+  flex: none;
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+  background: linear-gradient(90deg, var(--accent-2), var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+
+@media (max-width: 520px) {
+  .section-head .ascii-rampa {
+    letter-spacing: 0;
+    max-width: 9ch;
+    overflow: hidden;
+  }
+}
+
+/* ---------- Fondo fijo: el agujero negro y sus notas al margen ---------- */
+.cosmos-fondo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh; /* en móvil no cambia al esconderse la barra del navegador: no hay que volver a trazar */
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Telemetría y notas técnicas: pequeñas, tenues, en los márgenes y por debajo del contenido. */
+.cosmos-hud,
+.cosmos-nota {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  font-size: 0.68rem;
+  line-height: 1.3;
+  color: color-mix(in srgb, var(--text-muted) 62%, transparent);
+  white-space: nowrap;
+}
+
+.cosmos-hud {
+  top: 72px;
+  right: 1.25rem;
+}
+
+.cosmos-nota {
+  left: 1.25rem;
+  bottom: 0.7rem;
+  max-width: calc(100vw - 2.5rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.4s ease;
+}
+
+.cosmos-nota::before {
+  content: "// ";
+  color: var(--accent-2);
+}
+
+.cosmos-nota.cambia {
+  opacity: 0;
+}
+
+@media (max-width: 980px) {
+  .cosmos-hud {
+    left: 1rem;
+    right: auto;
+    top: auto;
+    bottom: 1.4rem;
+    font-size: 0.6rem;
+  }
+
+  .cosmos-nota {
+    left: 1rem;
+    bottom: 0.45rem;
+    font-size: 0.6rem;
+  }
+}
+
+/* ---------- Gravedad: los bloques [data-g] salen del agujero y vuelven a él ----------
+   Aquí solo está el fundido del contenido real; los caracteres que vuelan los pinta el lienzo. */
+/* Ritmo lento, a juego con el giro del agujero: el texto real solo se funde cuando sus
+   letras ASCII ya han llegado una a una (la espera la calcula el lienzo por bloque). */
+[data-g] {
+  transition: opacity 1.1s ease var(--g-espera, 0s);
+}
+
+[data-g].g-fuera {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+/* Mientras sus letras ASCII se posan, el texto real se descubre línea a línea justo detrás
+   de ellas: el lienzo pone una máscara con una capa por línea ya formada (ver AsciiBlackHole). */
+/* saliendo: el texto real sigue opaco bajo la máscara y se borra letra a letra */
+[data-g].g-fuera.g-mascara {
+  opacity: 1;
+  transition: none;
+}
+
+[data-g].g-mascara {
+  transition: opacity 0.2s ease;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* Las cajas (tarjetas, botones, paneles) no se adelantan a su contenido: mientras se forman
+   solo se ve su marco ASCII y el texto; el fondo y el borde reales aparecen al final. */
+[data-g].g-cajas,
+[data-g].g-cajas * {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-g].g-solidifica,
+[data-g].g-solidifica * {
+  transition: background-color 0.6s ease, border-color 0.6s ease, box-shadow 0.6s ease, color 0.6s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-g],
+  [data-g].g-fuera {
+    transition: opacity 0.2s ease;
+  }
+}
+
+/* Imágenes: no se descubren a trozos con la máscara ni aparecen a medio cargar. Mientras su caja
+   se forma solo vuela su silueta en ASCII; la imagen real se funde entera al terminar, ya cargada. */
+body [data-g] img {
+  transition: opacity 0.7s ease;
+}
+
+body [data-g].g-mascara img,
+body [data-g] img:not([data-cargada]) {
+  opacity: 0;
+}
+
+/* ---------- Cajas al estilo ASCII: marco, no fondo sólido ----------
+   Borde fino discontinuo (el "- - -" del marco que llega volando), esquinas marcadas en oro
+   como un [ ] y solo un velo oscuro ligero para que el texto se lea sobre el agujero.
+   Así una caja no "aparece de golpe": su marco ASCII se convierte en su borde real. */
+:root {
+  --marco: color-mix(in srgb, var(--accent) 30%, transparent);
+  --esquina: color-mix(in srgb, var(--accent) 80%, transparent);
+  --velo: color-mix(in srgb, var(--bg) 60%, transparent);
+  --esquinas:
+    linear-gradient(var(--esquina), var(--esquina)) left top / 12px 1px no-repeat,
+    linear-gradient(var(--esquina), var(--esquina)) left top / 1px 12px no-repeat,
+    linear-gradient(var(--esquina), var(--esquina)) right top / 12px 1px no-repeat,
+    linear-gradient(var(--esquina), var(--esquina)) right top / 1px 12px no-repeat,
+    linear-gradient(var(--esquina), var(--esquina)) left bottom / 12px 1px no-repeat,
+    linear-gradient(var(--esquina), var(--esquina)) left bottom / 1px 12px no-repeat,
+    linear-gradient(var(--esquina), var(--esquina)) right bottom / 12px 1px no-repeat,
+    linear-gradient(var(--esquina), var(--esquina)) right bottom / 1px 12px no-repeat;
+}
+
+body .aviso,
+body .work-item,
+body .work-pin-pila > .work-item,
+body .services-grid,
+body .contact-form,
+body .work-tabs,
+body .btn-secondary {
+  background: var(--esquinas), var(--velo);
+  border: 1px dashed var(--marco);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+body .btn-secondary:hover,
+body .work-item:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* Botón principal: contorno dorado en lugar de relleno */
+body .btn-primary {
+  background: var(--esquinas), color-mix(in srgb, var(--accent) 9%, transparent);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+body .btn-primary:hover {
+  background: var(--esquinas), color-mix(in srgb, var(--accent) 18%, transparent);
+  filter: none;
+}
+
+body .service.activa {
+  background-color: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+body .contact-form input,
+body .contact-form textarea {
+  background: transparent;
+  border: 1px dashed var(--marco);
+  border-radius: 3px;
+}
+
+body .contact-form input:focus,
+body .contact-form textarea:focus {
+  border-style: solid;
+  border-color: var(--accent);
+}
+
+/* Ventanas de las figuras del espacio: mismo marco, pero con más velo
+   para que la figura no se mezcle con el disco del agujero que hay detrás. */
+body .services-escena,
+body .about-escena {
+  background: var(--esquinas), color-mix(in srgb, var(--bg) 88%, transparent);
+  border: 1px dashed var(--marco);
+  border-radius: 4px;
+}

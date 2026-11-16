@@ -125,7 +125,23 @@
   }
 }
 
+/* Cursor de terminal tras el nombre */
+.logo-cursor {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  margin-left: 0.1em;
+  animation: parpadeo 1.2s steps(1) infinite;
+}
+
+@keyframes parpadeo {
+  50% { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .logo-cursor {
+    animation: none;
+  }
+
   .nav-links a,
   .nav-links a::after {
     transition: none;

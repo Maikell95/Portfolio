@@ -1,4 +1,6 @@
 import { useLanguage } from "../context/LanguageContext";
+import AsciiSolid from "./ascii/AsciiSolid";
+import SectionHead from "./ascii/SectionHead";
 import "./About.css";
 
 const stack = [
@@ -13,23 +15,31 @@ const stack = [
   "Linux",
 ];
 
+const CORTE = ["corte"];
+
 const About = () => {
   const { t } = useLanguage();
 
   return (
     <section id="about" className="section">
-      <div className="container about-inner">
-        <div>
-          <h2 className="section-title reveal">{t.about.title}</h2>
-          <p className="about-text reveal">{t.about.p1}</p>
-          <p className="about-text reveal">{t.about.p2}</p>
+      <div className="container">
+        <SectionHead n="03" label={t.about.label} title={t.about.title} />
+        <div className="about-inner">
+          <div>
+            <p className="about-text" data-g>{t.about.p1}</p>
+            <p className="about-text" data-g>{t.about.p2}</p>
+            <dl className="about-facts" data-g>
+              <dt>{t.about.stack}</dt>
+              <dd className="mono">{stack.join(", ")}</dd>
+              <dt>{t.about.languages}</dt>
+              <dd>{t.about.languagesValue}</dd>
+            </dl>
+          </div>
+          {/* "Entender cómo funciona cada pieza por dentro": un planeta al que le falta un trozo; se le ven las capas y el núcleo. */}
+          <div className="about-escena" data-g>
+            <AsciiSolid formas={CORTE} fontSize={9} />
+          </div>
         </div>
-        <dl className="about-facts reveal" style={{ "--i": 2 }}>
-          <dt>{t.about.stack}</dt>
-          <dd className="mono">{stack.join(", ")}</dd>
-          <dt>{t.about.languages}</dt>
-          <dd>{t.about.languagesValue}</dd>
-        </dl>
       </div>
     </section>
   );

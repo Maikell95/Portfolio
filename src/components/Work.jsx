@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { FiExternalLink, FiGithub } from "react-icons/fi";
+import { FiDownload, FiExternalLink, FiGithub } from "react-icons/fi";
 import { useLanguage } from "../context/LanguageContext";
+import SectionHead from "./ascii/SectionHead";
+import { gravedad } from "./ascii/gravedad";
 import "./Work.css";
 
 const BASE = import.meta.env.BASE_URL;
@@ -323,7 +325,10 @@ const projects = [
       en: "Competitive Pokédex in Spanish. Damage calculator on Smogon's official engine, team builder, speed tiers and usage stats per tier. Works offline and updates itself daily.",
     },
     stack: "Expo · React Native · TypeScript · @smogon/calc",
-    links: [{ type: "code", href: "https://github.com/Maikell95/MiDex" }],
+    links: [
+      { type: "code", href: "https://github.com/Maikell95/MiDex" },
+      { type: "download", repo: "Maikell95/MiDex", href: "https://github.com/Maikell95/MiDex/releases/latest" },
+    ],
   },
 ];
 
@@ -344,17 +349,166 @@ const filtros = ["all", ...categories.filter((c) => resto.some((p) => p.categori
 const deFiltro = (c) => (c === "all" ? resto : resto.filter((p) => p.categories.includes(c)));
 const tecnologias = (stack) => stack.split(" · ").join(", ");
 
+// Descarga directa del APK de la última versión publicada en GitHub. Mientras carga, o si la API
+// no responde, el enlace lleva a la página de la última versión, donde también se puede bajar.
+const Descarga = ({ l, t }) => {
+  const [apk, setApk] = useState(null);
+
+  useEffect(() => {
+    let vivo = true;
+    fetch(`https://api.github.com/repos/${l.repo}/releases/latest`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((rel) => {
+        const a = rel?.assets?.find((x) => x.name.endsWith(".apk"));
+        if (vivo && a) setApk({ url: a.browser_download_url, version: rel.tag_name, mb: Math.round(a.size / 1048576) });
+      })
+      .catch(() => {});
+    return () => {
+      vivo = false;
+    };
+  }, [l.repo]);
+
+  return (
+    <a href={apk?.url ?? l.href} target={apk ? undefined : "_blank"} rel="noopener noreferrer" data-goatcounter-click={`descarga-${l.repo}`}>
+      <FiDownload aria-hidden="true" />
+      {t.work.download}
+      {apk && <span className="work-version">{apk.version}, {apk.mb} MB</span>}
+    </a>
+  );
+};
+
 const Enlaces = ({ p, t }) => (
   <div className="work-links">
-    {p.links.map((l) => (
-      <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
-        {l.type === "demo" ? <FiExternalLink aria-hidden="true" /> : <FiGithub aria-hidden="true" />}
-        {l.type === "demo" ? t.work.demo : t.work.code}
-      </a>
-    ))}
+    {p.links.map((l) =>
+      l.type === "download" ? (
+        <Descarga key={l.href} l={l} t={t} />
+      ) : (
+        <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
+          {l.type === "demo" ? <FiExternalLink aria-hidden="true" /> : <FiGithub aria-hidden="true" />}
+          {l.type === "demo" ? t.work.demo : t.work.code}
+        </a>
+      ),
+    )}
     {p.links.length === 0 && <span className="work-private">{t.work.private}</span>}
   </div>
 );
+
+// Proyectos destacados: la sección se queda fija y el scroll los recorre uno a uno.
+// El que se va cae al agujero y el siguiente sale de él (misma gravedad que el resto de la página).
+// Si alguno no cabe entero en la pantalla, no se fija nada y se muestran apilados.
+const Destacados = ({ t, language, local }) => {
+  const pin = useRef(null);
+  const marco = useRef(null);
+  const tarjetas = useRef([]);
+  const [activo, setActivo] = useState(-1); // -1: fuera de pantalla · -2: sin pin, todos visibles
+  const n = estrella.length;
+
+  useEffect(() => {
+    let raf = 0, cabe = true;
+    // ¿Caben todas las tarjetas en la pantalla? Se mide contra la altura de la ventana (no contra
+    // el marco, cuya altura depende del propio modo: eso hacía que alternara sin parar al hacer
+    // scroll y la página diera saltos) y solo al cambiar de tamaño o de idioma, no en cada scroll.
+    const medir = () => {
+      const alto = window.innerHeight - 60; // = altura del marco fijado (100svh - 60px)
+      cabe = tarjetas.current.every((c) => !c || c.offsetHeight <= alto - 56);
+      pin.current?.classList.toggle("sin-pin", !cabe);
+    };
+    const calcular = () => {
+      raf = 0;
+      const el = pin.current;
+      if (!el) return;
+      const alto = marco.current.clientHeight;
+      if (!cabe) return setActivo(-2);
+      const r = el.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.top > vh * 0.8 || r.bottom < vh * 0.35) return setActivo(-1);
+      const p = Math.max(0, Math.min(0.9999, (60 - r.top) / Math.max(1, r.height - alto)));
+      setActivo(Math.floor(p * n));
+    };
+    const pedir = () => {
+      if (!raf) raf = requestAnimationFrame(calcular);
+    };
+    const redimensionar = () => { medir(); pedir(); };
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", redimensionar);
+    medir();
+    calcular();
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", pedir);
+      window.removeEventListener("resize", redimensionar);
+    };
+  }, [n, language]);
+
+  // Al cambiar de proyecto, el que se va se deshace deprisa y el nuevo empieza a formarse
+  // cuando el anterior ya casi se ha ido: ocupan el mismo sitio y no deben mezclar sus letras.
+  const anterior = useRef(-1);
+  useEffect(() => {
+    const relevo = anterior.current >= 0 && activo >= 0 && anterior.current !== activo;
+    anterior.current = activo;
+    const relojes = [];
+    tarjetas.current.forEach((el, i) => {
+      if (!el) return;
+      if (activo === -2 || i === activo) {
+        if (relevo) relojes.push(setTimeout(() => gravedad.entra(el, { rapida: true }), 300));
+        else gravedad.entra(el);
+      } else gravedad.sale(el, { rapida: relevo });
+    });
+    return () => relojes.forEach(clearTimeout);
+  }, [activo]);
+
+  const visible = Math.max(0, activo);
+  return (
+    <div className="work-pin" ref={pin} style={{ "--n": n }}>
+      <div className="work-pin-marco" ref={marco}>
+        <div className="container">
+          <p className="work-pin-contador mono" aria-hidden="true">
+            <span>{`0${visible + 1}`}</span>
+            {` / 0${n}`}
+            {estrella.map((p, i) => (
+              <i key={p.id} className={i === visible ? "activo" : ""} />
+            ))}
+          </p>
+          <div className="work-pin-pila">
+            {estrella.map((p, i) => (
+              <article key={p.id} className="work-item g-fuera" data-g="caja" data-g-manual ref={(el) => (tarjetas.current[i] = el)}>
+                <div className="work-media">
+                  {p.image && (
+                    <img
+                      src={p.image}
+                      alt={local(p.name)}
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                      // solo se muestra ya decodificada (ver ascii.css): sin aparecer a medio cargar
+                      ref={(im) => { if (im?.complete && im.naturalWidth) im.dataset.cargada = ""; }}
+                      onLoad={(e) => { e.currentTarget.dataset.cargada = ""; }}
+                    />
+                  )}
+                  {p.preview && (
+                    <div className="work-preview mono">
+                      <strong>{local(p.preview.title)}</strong>
+                      {p.preview.lines.map((line) => {
+                        const text = local(line);
+                        return <span key={text}>{text}</span>;
+                      })}
+                    </div>
+                  )}
+                </div>
+                <div className="work-body">
+                  <p className="work-kind">{p.kind[language]}</p>
+                  <h3>{local(p.name)}</h3>
+                  <p className="work-text">{p.text[language]}</p>
+                  <p className="work-stack">{tecnologias(p.stack)}</p>
+                  <Enlaces p={p} t={t} />
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const Work = () => {
   const { t, language } = useLanguage();
@@ -366,37 +520,16 @@ const Work = () => {
   return (
     <section id="work" className="section">
       <div className="container">
-        <h2 className="section-title">{t.work.title}</h2>
+        <SectionHead n="01" label={t.work.label} title={t.work.title} />
 
-        <div className="work-estrella">
-          {estrella.map((p) => (
-            <article key={p.id} className="work-item">
-              <div className="work-media">
-                {p.image && <img src={p.image} alt={local(p.name)} loading="lazy" draggable="false" />}
-                {p.preview && (
-                  <div className="work-preview mono">
-                    <strong>{local(p.preview.title)}</strong>
-                    {p.preview.lines.map((line) => {
-                      const text = local(line);
-                      return <span key={text}>{text}</span>;
-                    })}
-                  </div>
-                )}
-              </div>
-              <div className="work-body">
-                <p className="work-kind">{p.kind[language]}</p>
-                <h3>{local(p.name)}</h3>
-                <p className="work-text">{p.text[language]}</p>
-                <p className="work-stack">{tecnologias(p.stack)}</p>
-                <Enlaces p={p} t={t} />
-              </div>
-            </article>
-          ))}
-        </div>
+      </div>
 
+      <Destacados t={t} language={language} local={local} />
+
+      <div className="container">
         <div className="work-mas">
-          <h3 className="work-mas-titulo">{t.work.more}</h3>
-          <div className="work-tabs" role="tablist">
+          <h3 className="work-mas-titulo" data-g>{t.work.more}</h3>
+          <div className="work-tabs" role="tablist" data-g>
             {filtros.map((c) => (
               <button
                 key={c}
@@ -418,6 +551,7 @@ const Work = () => {
             ))}
           </div>
 
+          <div className="work-lista" data-g>
           <AnimatePresence mode="wait" initial={false}>
             <motion.ul
               key={activo}
@@ -443,6 +577,7 @@ const Work = () => {
               ))}
             </motion.ul>
           </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>

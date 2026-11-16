@@ -10,3 +10,13 @@
   justify-content: space-between;
   gap: 1rem;
 }
+
+/* Colofón: la rampa de caracteres y de dónde sale el fondo. */
+.footer-colofon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  margin-bottom: 1.1rem;
+  font-size: 0.75rem;
+}

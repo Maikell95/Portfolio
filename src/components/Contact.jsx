@@ -3,6 +3,7 @@ import emailjs from "@emailjs/browser";
 import { FiMail, FiGithub, FiLinkedin, FiDownload, FiSend } from "react-icons/fi";
 import { FaTelegramPlane } from "react-icons/fa";
 import { useLanguage } from "../context/LanguageContext";
+import SectionHead from "./ascii/SectionHead";
 import "./Contact.css";
 
 const Contact = () => {
@@ -57,11 +58,13 @@ const Contact = () => {
 
   return (
     <section id="contact" className="section">
+      <div className="container">
+        <SectionHead n="04" label={t.contact.label} title={t.contact.title} />
+      </div>
       <div className="container contact-inner">
         <div>
-          <h2 className="section-title reveal">{t.contact.title}</h2>
-          <p className="contact-text reveal">{t.contact.text}</p>
-          <ul className="contact-links reveal">
+          <p className="contact-text" data-g>{t.contact.text}</p>
+          <ul className="contact-links" data-g>
             {links.map((l) => (
               <li key={l.href}>
                 <a href={l.href} target="_blank" rel="noopener noreferrer" data-goatcounter-click={`contacto-${l.label}`}>
@@ -81,7 +84,7 @@ const Contact = () => {
           </ul>
         </div>
 
-        <form ref={formRef} onSubmit={handleSubmit} className="contact-form reveal" style={{ "--i": 2 }}>
+        <form ref={formRef} onSubmit={handleSubmit} className="contact-form" data-g="caja">
           <label>
             {t.contact.name}
             <input name="name" value={formData.name} onChange={handleChange} required />

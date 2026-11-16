@@ -17,6 +17,18 @@ export const translations = {
       ctaWork: "Ver proyectos",
       ctaContact: "Escríbeme",
       status: "Disponible para proyectos",
+      // Trabajo manual que cae al agujero negro del fondo, letra a letra.
+      tasks: [
+        "responder correos",
+        "copiar datos a mano",
+        "perseguir pagos",
+        "revisar el stock",
+        "enviar facturas",
+        "el informe de los lunes",
+        "contestar lo mismo otra vez",
+        "pasar pedidos a excel",
+        "avisar al cliente",
+      ],
     },
     work: {
       label: "trabajo",
@@ -25,6 +37,7 @@ export const translations = {
       feed: "Ahora mismo, en mis sistemas",
       demo: "Ver en vivo",
       code: "Código",
+      download: "Descargar APK",
       private: "Proyecto privado",
       prev: "Proyecto anterior",
       next: "Proyecto siguiente",
@@ -82,8 +95,30 @@ export const translations = {
       error: "No se pudo enviar. Escríbeme directamente al correo.",
       cv: "Descargar CV",
     },
+    // Telemetría y notas al margen sobre cómo está hecho el fondo. {rayos}, {celdas}, {fps} y {tareas} se rellenan en vivo.
+    hud: {
+      cells: "celdas",
+      static: "estático",
+      notes: [
+        "geodésicas nulas de Schwarzschild: {rayos} rayos de luz, trazados una sola vez",
+        "disco de acreción: rotación kepleriana, ω ∝ r^-1.5 (lo de dentro gira más rápido)",
+        "Doppler relativista: el lado del disco que viene hacia ti brilla más",
+        "lente gravitacional: el arco de arriba es la parte de atrás del disco",
+        "{celdas} caracteres encendidos ahora mismo · {fps} fps",
+        "sin imágenes ni vídeo: un rayo por carácter, calculado en tu navegador",
+        "{tareas} tareas hechas a mano absorbidas desde que llegaste",
+        "lo que sale de pantalla cae al agujero; lo que entra, sale de él",
+      ],
+    },
     footer: {
       location: "La Habana, Cuba",
+      colophon: "El agujero negro se calcula en tu navegador: geodésicas de Schwarzschild, un rayo por carácter.",
+    },
+    notFound: {
+      title: "Esta página cruzó el horizonte de sucesos.",
+      text: "Lo que buscabas ya no puede salir de ahí. El resto del portafolio sigue en órbita.",
+      back: "Volver al inicio",
+      phrases: ["error 404", "página no encontrada", "enlace roto", "esto ya no existe", "ruta perdida"],
     },
   },
   en: {
@@ -100,6 +135,17 @@ export const translations = {
       ctaWork: "See projects",
       ctaContact: "Get in touch",
       status: "Available for projects",
+      tasks: [
+        "answering emails",
+        "copy-pasting data",
+        "chasing payments",
+        "checking stock",
+        "sending invoices",
+        "the monday report",
+        "same reply, again",
+        "orders into excel",
+        "notifying the client",
+      ],
     },
     work: {
       label: "work",
@@ -108,6 +154,7 @@ export const translations = {
       feed: "Right now, in my systems",
       demo: "Live",
       code: "Code",
+      download: "Download APK",
       private: "Private project",
       prev: "Previous project",
       next: "Next project",
@@ -165,8 +212,29 @@ export const translations = {
       error: "Couldn't send it. Email me directly instead.",
       cv: "Download CV",
     },
+    hud: {
+      cells: "cells",
+      static: "static",
+      notes: [
+        "Schwarzschild null geodesics: {rayos} light rays, traced only once",
+        "accretion disk: Keplerian rotation, ω ∝ r^-1.5 (the inside spins faster)",
+        "relativistic Doppler: the side of the disk moving towards you is brighter",
+        "gravitational lensing: the arc on top is the back of the disk",
+        "{celdas} characters lit right now · {fps} fps",
+        "no images, no video: one ray per character, computed in your browser",
+        "{tareas} manual tasks absorbed since you arrived",
+        "what leaves the screen falls into the hole; what enters comes out of it",
+      ],
+    },
     footer: {
       location: "Havana, Cuba",
+      colophon: "The black hole is computed in your browser: Schwarzschild geodesics, one ray per character.",
+    },
+    notFound: {
+      title: "This page crossed the event horizon.",
+      text: "Whatever you were looking for can't get back out. The rest of the portfolio is still in orbit.",
+      back: "Back to home",
+      phrases: ["error 404", "page not found", "broken link", "this is gone", "lost route"],
     },
   },
 };

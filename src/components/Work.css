@@ -122,6 +122,13 @@
   text-decoration: underline;
 }
 
+.work-version {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
 .work-private {
   font-size: 0.85rem;
   color: var(--text-muted);
@@ -355,4 +362,79 @@
     flex-direction: column;
     gap: 0;
   }
+}
+
+/* ---------- Destacados fijados: el scroll recorre los proyectos uno a uno ---------- */
+.work-pin {
+  height: calc(var(--n) * 80vh + 100svh - 60px);
+}
+
+.work-pin-marco {
+  position: sticky;
+  top: 60px;
+  height: calc(100svh - 60px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.work-pin-pila {
+  display: grid;
+}
+
+.work-pin-pila > .work-item {
+  grid-area: 1 / 1;
+  align-self: center;
+  background: color-mix(in srgb, var(--bg) 90%, var(--bg-raised));
+}
+
+.work-pin-contador {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  white-space: pre;
+}
+
+.work-pin-contador span {
+  color: var(--accent);
+}
+
+.work-pin-contador i {
+  width: 1.6rem;
+  height: 2px;
+  background: var(--border);
+  transition: background-color 0.3s ease;
+}
+
+.work-pin-contador i:first-of-type {
+  margin-left: 0.6rem;
+}
+
+.work-pin-contador i.activo {
+  background: var(--accent);
+}
+
+/* Si un proyecto no cabe entero en la pantalla, no se fija: quedan apilados como una lista normal. */
+.work-pin.sin-pin {
+  height: auto;
+}
+
+.work-pin.sin-pin .work-pin-marco {
+  position: static;
+  height: auto;
+}
+
+.work-pin.sin-pin .work-pin-pila {
+  gap: 1.5rem;
+}
+
+.work-pin.sin-pin .work-pin-pila > .work-item {
+  grid-area: auto;
+}
+
+.work-pin.sin-pin .work-pin-contador {
+  display: none;
 }
