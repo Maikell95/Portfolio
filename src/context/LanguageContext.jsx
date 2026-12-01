@@ -13,7 +13,7 @@ export const translations = {
     hero: {
       title: "Sistemas que trabajan solos.",
       intro:
-        "Webs, APIs y automatizaciones con IA que cobran, responden y avisan sin que nadie esté mirando. Soy Maikel Ferrer, desarrollador en La Habana y estudiante de último año de Ingeniería en Ciberseguridad.",
+        "Soy Maikel Ferrer, desarrollador en La Habana. Hago webs, APIs y automatizaciones para que lo repetitivo de tu negocio se haga solo. Estoy terminando Ingeniería en Ciberseguridad en la UCI.",
       ctaWork: "Ver proyectos",
       ctaContact: "Escríbeme",
       status: "Disponible para proyectos",
@@ -57,27 +57,27 @@ export const translations = {
       items: [
         {
           name: "Webs",
-          text: "Tiendas, reservas y paneles de administración. Con pagos, despliegue y seguridad desde el principio.",
+          text: "Tiendas, sistemas de reservas y paneles de administración, con los pagos funcionando y publicadas en tu dominio.",
         },
         {
           name: "APIs y software a medida",
-          text: "Backends con Node.js y PostgreSQL, integraciones con pasarelas de pago y servicios externos, y herramientas internas para tu negocio.",
+          text: "Backends en Node.js con PostgreSQL, conexión con pasarelas de pago y otros servicios, y herramientas hechas a la medida de tu negocio.",
         },
         {
           name: "Automatizaciones",
-          text: "Flujos con n8n, bots de Telegram e integraciones entre servicios. Lo que haces a mano cada día, que pase solo.",
+          text: "Flujos en n8n y bots de Telegram para eso que hoy haces a mano todos los días.",
         },
         {
           name: "Servicios dedicados",
-          text: "Para servidores de Minecraft: tiendas con entrega automática en el juego, webs del servidor, scripts de KubeJS y plugins.",
+          text: "Para servidores de Minecraft: tiendas que entregan las compras dentro del juego, webs del servidor, scripts de KubeJS y plugins.",
         },
       ],
     },
     about: {
       label: "sobre mí",
-      title: "Desarrollador con base en ciberseguridad",
-      p1: "Vivo en La Habana y trabajo en remoto. Estoy en el último año de Ingeniería en Ciberseguridad en la UCI, y se nota en lo que entrego: validación en el servidor, límites de peticiones y nada de fiarse de lo que llega del navegador.",
-      p2: "Me gusta entender cómo funciona cada pieza por dentro antes de usarla.",
+      title: "Un poco sobre mí",
+      p1: "Vivo en La Habana y trabajo en remoto. Estoy en el último año de Ingeniería en Ciberseguridad en la UCI, así que la seguridad la tengo en cuenta desde el primer día: los precios y las validaciones van en el servidor y las peticiones tienen límite.",
+      p2: "Antes de usar una herramienta me gusta entender cómo funciona por dentro.",
       stack: "Stack",
       languages: "Idiomas",
       languagesValue: "Español nativo, inglés B1+",
@@ -131,7 +131,7 @@ export const translations = {
     hero: {
       title: "Systems that run on their own.",
       intro:
-        "Websites, APIs and AI automations that take payments, answer and alert you while nobody is watching. I'm Maikel Ferrer, a developer based in Havana and a final-year Cybersecurity Engineering student.",
+        "I'm Maikel Ferrer, a developer in Havana. I build websites, APIs and automations so the repetitive parts of your business happen on their own. I'm finishing a Cybersecurity Engineering degree at UCI.",
       ctaWork: "See projects",
       ctaContact: "Get in touch",
       status: "Available for projects",
@@ -192,8 +192,8 @@ export const translations = {
     },
     about: {
       label: "about",
-      title: "A developer grounded in cybersecurity",
-      p1: "I live in Havana and work remotely. I'm in my final year of Cybersecurity Engineering at UCI, and it shows in what I ship: server-side validation, rate limiting and never trusting what comes from the browser.",
+      title: "A bit about me",
+      p1: "I live in Havana and work remotely. I'm in my final year of Cybersecurity Engineering at UCI, so I think about security from day one: prices and validation live on the server, and requests are rate limited.",
       p2: "I like to understand how each piece works inside before I use it.",
       stack: "Stack",
       languages: "Languages",

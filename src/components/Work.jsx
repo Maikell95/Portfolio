@@ -20,7 +20,7 @@ const projects = [
     categories: ["minecraft", "webs"],
     kind: { es: "Tienda para servidor de Minecraft", en: "Minecraft server store" },
     text: {
-      es: "Web y tienda de un servidor de Cobblemon en producción. Catálogo, carrito y pago con PayPal o tarjeta, rangos, wiki de Pokémon generada desde el repositorio oficial de Cobblemon y jugadores en línea en tiempo real.",
+      es: "Web y tienda de un servidor de Cobblemon que está funcionando. Tiene catálogo, carrito, pago con PayPal o tarjeta, rangos y los jugadores conectados en vivo. La wiki de Pokémon se genera sola a partir del repositorio oficial de Cobblemon.",
       en: "Website and store for a live Cobblemon server. Catalog, cart and PayPal or card checkout, ranks, a Pokémon wiki generated from the official Cobblemon repository and live online players.",
     },
     stack: "React 19 · TypeScript · Vite · Tailwind · PayPal JS SDK",
@@ -36,7 +36,7 @@ const projects = [
     categories: ["apis", "minecraft"],
     kind: { es: "Backend con entrega automática", en: "Backend with automatic delivery" },
     text: {
-      es: "La API detrás de la tienda. Captura el pago, decide en el servidor qué comandos tocan, sin fiarse de lo que manda el navegador, y los ejecuta en todos los servidores de la red a través del panel Pelican. El jugador recibe lo que compró al momento y nadie entrega nada a mano.",
+      es: "La API que hay detrás de la tienda. Cuando se confirma el pago, el servidor decide qué entregar (el precio nunca se toma del navegador) y ejecuta los comandos en todos los servidores de la red con el panel Pelican. El jugador recibe lo que compró al momento y nadie tiene que entregarlo a mano.",
       en: "The API behind the store. It captures the payment, decides server-side which commands to run, never trusting what the browser sends, and executes them on every server in the network through the Pelican panel. Players get what they bought instantly and nobody delivers anything by hand.",
     },
     stack: "Node.js · Express 5 · TypeScript · Supabase · PayPal · Stripe · Pelican API",
@@ -57,7 +57,7 @@ const projects = [
     categories: ["automations"],
     kind: { es: "Automatización con n8n + IA", en: "n8n + AI automation" },
     text: {
-      es: "Cada mensaje del formulario de este portafolio se convierte en un lead: la IA saca el tipo de trabajo, el presupuesto y el plazo y lo puntúa del 1 al 10. Se guarda, el cliente recibe una respuesta al momento en su idioma y a mí me llega el aviso. Si se relanza, no duplica nada.",
+      es: "Cada mensaje que llega por el formulario de este portafolio pasa por aquí. La IA saca qué tipo de trabajo es, el presupuesto y el plazo, y le pone una nota del 1 al 10. El cliente recibe respuesta al momento en su idioma y a mí me llega el aviso. Si el flujo se repite, no duplica nada.",
       en: "Every message from this portfolio's contact form becomes a lead: AI extracts the type of work, budget and timeline and scores it from 1 to 10. It gets stored, the client gets an instant reply in their language and I get notified. Re-runs never duplicate anything.",
     },
     stack: "n8n · EmailJS · IMAP · SMTP · OpenRouter · Data Tables · Telegram",
@@ -78,7 +78,7 @@ const projects = [
     categories: ["automations"],
     kind: { es: "Automatización con n8n + IA", en: "n8n + AI automation" },
     text: {
-      es: "Un asistente que responde a los clientes solo con la información del negocio: horarios, precios, políticas. Cargas documentos y los busca por significado. Recuerda la conversación, contesta en el idioma del cliente y, si no sabe algo o piden una persona, me avisa por Telegram.",
+      es: "Asistente que contesta a los clientes con la información del negocio: horarios, precios, políticas. Le subes los documentos y busca en ellos lo que le preguntan. Recuerda la conversación, responde en el idioma del cliente y, si no sabe algo o le piden hablar con una persona, me avisa por Telegram.",
       en: "An assistant that answers customers using only the business's own information: hours, prices, policies. You upload documents and it searches them by meaning. It remembers the conversation, replies in the customer's language and, if it doesn't know or they ask for a person, pings me on Telegram.",
     },
     stack: "n8n · Supabase · pgvector · Edge Functions · OpenRouter · Telegram",
@@ -140,7 +140,7 @@ const projects = [
     categories: ["automations"],
     kind: { es: "Automatización con n8n + IA", en: "n8n + AI automation" },
     text: {
-      es: "Subes un contrato, factura o informe en PDF, DOCX o TXT y te devuelve lo importante: resumen, fechas y plazos, importes, riesgos y preguntas que conviene hacer. Los documentos largos los lee por partes. Si el PDF es escaneado o está vacío, te lo dice claro.",
+      es: "Le subes un contrato, una factura o un informe (PDF, DOCX o TXT) y te saca lo importante: un resumen, las fechas, los importes, los riesgos y qué conviene preguntar. Los documentos largos los lee por partes, y si el PDF es una foto escaneada o está vacío, te avisa.",
       en: "Upload a contract, invoice or report as PDF, DOCX or TXT and get back what matters: summary, dates and deadlines, amounts, risks and questions worth asking. Long documents are read in parts. If the PDF is scanned or empty, it tells you plainly.",
     },
     stack: "n8n · Form · Extract From File · OpenRouter · Data Tables · Telegram",
@@ -161,7 +161,7 @@ const projects = [
     categories: ["automations"],
     kind: { es: "Automatización con n8n + IA", en: "n8n + AI automation" },
     text: {
-      es: "Le mando una hoja de cálculo a mi bot de Telegram y me explica todo lo que hay dentro: qué datos tiene, qué calcula cada fórmula, de qué hoja sale cada cosa y qué está mal. Los números los saca el código y la IA solo los explica, así no inventa nada. El texto del mensaje es la pregunta y la responde primero.",
+      es: "Le mando una hoja de cálculo a mi bot de Telegram y me explica qué tiene: los datos, qué calcula cada fórmula, de qué hoja viene cada cosa y dónde hay errores. Los números los saca el código y la IA solo los explica, para que no se invente nada. Si escribo una pregunta junto al archivo, la contesta primero.",
       en: "I send a spreadsheet to my Telegram bot and it explains everything inside: what data it holds, what each formula calculates, which sheet feeds which, and what's broken. The numbers come from code and the AI only explains them, so nothing is made up. The message text is the question, and it answers that first.",
     },
     stack: "n8n · Telegram · JavaScript · OpenRouter · Data Tables",
@@ -201,7 +201,7 @@ const projects = [
     categories: ["automations"],
     kind: { es: "Automatización con n8n", en: "n8n automation" },
     text: {
-      es: "Recibo mucho correo. Este flujo lo filtra y me avisa por Telegram solo cuando escribe un posible cliente. Reglas para lo obvio e IA gratuita solo para los casos dudosos, así no gasta nada.",
+      es: "Me llega mucho correo, así que esto lo filtra y solo me avisa por Telegram cuando escribe alguien que puede ser cliente. Lo obvio lo resuelven reglas simples y la IA, que es gratuita, solo revisa los casos dudosos.",
       en: "I get a lot of email. This workflow filters it and pings me on Telegram only when a potential client writes. Rules for the obvious cases, free AI only for the unclear ones, so it costs nothing to run.",
     },
     stack: "n8n · IMAP · Telegram · OpenRouter · Docker",
@@ -221,7 +221,7 @@ const projects = [
     categories: ["automations"],
     kind: { es: "Automatización con n8n", en: "n8n automation" },
     text: {
-      es: "Cuando un flujo de n8n falla, decide qué hacer. Si es por conexión, lo relanza hasta 3 veces esperando 2, 10 y 30 minutos; si no, me avisa por Telegram al momento. El mismo fallo repetido solo avisa una vez cada 30 minutos.",
+      es: "Cuando un flujo de n8n falla, mira por qué. Si fue la conexión, lo vuelve a intentar hasta 3 veces (a los 2, 10 y 30 minutos); si es otra cosa, me avisa por Telegram enseguida. Si el mismo error se repite, avisa una sola vez cada media hora.",
       en: "When an n8n workflow fails, it decides what to do. Connection errors get retried up to 3 times, waiting 2, 10 and 30 minutes; anything else pings me on Telegram right away. A repeated failure only notifies once every 30 minutes.",
     },
     stack: "n8n · n8n REST API · Telegram",
@@ -241,7 +241,7 @@ const projects = [
     categories: ["automations"],
     kind: { es: "Automatización con n8n", en: "n8n automation" },
     text: {
-      es: "Comprueba internet cada minuto. Cuando vuelve tras una caída, reinicia los flujos activos y relanza todo lo que falló mientras no había conexión. Así un corte de luz o de red no deja trabajo perdido.",
+      es: "Comprueba internet cada minuto. Cuando vuelve después de un corte, reinicia los flujos y relanza lo que falló mientras no había conexión. Con los apagones de aquí, me ahorra bastante trabajo perdido.",
       en: "Checks the connection every minute. When it comes back after an outage, it restarts active workflows and re-runs everything that failed while offline, so a power or network cut leaves no work behind.",
     },
     stack: "n8n · n8n REST API · Telegram",
@@ -316,12 +316,24 @@ const projects = [
     links: [{ type: "code", href: "https://github.com/Maikell95/n8n_automations/tree/main/resumen-semanal" }],
   },
   {
+    id: "vef",
+    name: "VEF",
+    categories: ["apps"],
+    kind: { es: "Gestión de inventario y caja", en: "Inventory and cash management" },
+    text: {
+      es: "Un negocio llevaba el inventario, las ventas y los cierres de cada semana en un Excel lleno de fórmulas que dependían unas de otras. Lo pasé a una app para Windows y Android: ventas por forma de pago, compras, extracciones de caja, mercancía en consignación aparte y el cuadre semanal. Importa los datos del Excel anterior y se actualiza sola. Hoy la usan dos tiendas, cada una con su base, y estoy pasando el servidor a Rust.",
+      en: "A business kept its inventory, sales and weekly closings in an Excel file full of formulas that depended on each other. I turned it into a Windows and Android app: sales by payment method, purchases, cash withdrawals, consignment stock kept separate and the weekly cash count. It imports the old Excel data and updates itself. Two stores use it today, each with its own database, and I'm moving the server to Rust.",
+    },
+    stack: "Rust · Axum · SQLite · Tauri 2 · Vite · Android",
+    links: [],
+  },
+  {
     id: "midex",
     name: "MiDex",
     categories: ["apps"],
     kind: { es: "App Android", en: "Android app" },
     text: {
-      es: "Pokédex competitiva en español. Calculadora de daño con el motor oficial de Smogon, team builder, speed tiers y estadísticas de uso por tier. Funciona sin conexión y se actualiza sola cada día.",
+      es: "Pokédex para jugar competitivo, en español. Calcula daño con el motor oficial de Smogon, arma equipos y muestra speed tiers y estadísticas de uso por tier. Funciona sin internet y se actualiza cada día.",
       en: "Competitive Pokédex in Spanish. Damage calculator on Smogon's official engine, team builder, speed tiers and usage stats per tier. Works offline and updates itself daily.",
     },
     stack: "Expo · React Native · TypeScript · @smogon/calc",
